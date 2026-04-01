@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niveles de Prueba · ISTQB</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #111520;
+    --surface2: #171c2b;
+    --border: #1e2640;
+    --accent1: #4ef0c0;
+    --accent2: #ff6b6b;
+    --accent3: #ffd166;
+    --accent4: #a78bfa;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --level1: #4ef0c0;
+    --level2: #38bdf8;
+    --level3: #a78bfa;
+    --level4: #fb923c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(78,240,192,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78,240,192,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ══════════════ HERO ══════════════ */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(78,240,192,0.1);
+    border: 1px solid rgba(78,240,192,0.3);
+    color: var(--accent1);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent1);
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  /* CRITERION BOX */
+  .criterion-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent1);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 64px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .criterion-box::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(78,240,192,0.08) 0%, transparent 70%);
+  }
+  .criterion-box .label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 10px;
+  }
+  .criterion-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .criterion-box strong { color: var(--accent1); }
+
+  /* ══════════════ NAV TABS ══════════════ */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+    overflow-x: auto;
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent1); border-bottom-color: var(--accent1); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ══════════════ LEVELS ══════════════ */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .levels-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .level-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: default;
+    animation: fadeUp 0.5s ease both;
+  }
+  .level-card:hover { transform: translateX(4px); }
+  .level-card:nth-child(1) { animation-delay: 0.05s; border-left: 3px solid var(--level1); }
+  .level-card:nth-child(1):hover { border-color: var(--level1); }
+  .level-card:nth-child(2) { animation-delay: 0.10s; border-left: 3px solid var(--level2); }
+  .level-card:nth-child(2):hover { border-color: var(--level2); }
+  .level-card:nth-child(3) { animation-delay: 0.15s; border-left: 3px solid var(--level3); }
+  .level-card:nth-child(3):hover { border-color: var(--level3); }
+  .level-card:nth-child(4) { animation-delay: 0.20s; border-left: 3px solid var(--level4); }
+  .level-card:nth-child(4):hover { border-color: var(--level4); }
+
+  .level-card::after {
+    content: attr(data-num);
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Fraunces', serif;
+    font-size: 6rem;
+    font-weight: 700;
+    opacity: 0.04;
+    color: #fff;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .level-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .level-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .level-card:nth-child(1) .level-num { background: rgba(78,240,192,0.12); color: var(--level1); }
+  .level-card:nth-child(2) .level-num { background: rgba(56,189,248,0.12); color: var(--level2); }
+  .level-card:nth-child(3) .level-num { background: rgba(167,139,250,0.12); color: var(--level3); }
+  .level-card:nth-child(4) .level-num { background: rgba(251,146,60,0.12); color: var(--level4); }
+
+  .level-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .level-alt {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    font-weight: 300;
+    opacity: 0.5;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .level-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 600px) { .level-body { grid-template-columns: 1fr; } }
+
+  .level-section label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .level-desc {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.7;
+  }
+
+  /* ISTQB NOTE */
+  .istqb-note {
+    background: rgba(167,139,250,0.06);
+    border: 1px solid rgba(167,139,250,0.2);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-top: 32px;
+    font-size: 12px;
+    color: #9ca3af;
+    line-height: 1.7;
+  }
+  .istqb-note strong { color: var(--accent4); }
+
+  /* PYRAMID */
+  .pyramid-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 48px 0;
+  }
+
+  .pyramid-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 3px;
+    padding: 14px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: filter 0.2s;
+    cursor: default;
+  }
+  .pyramid-step:hover { filter: brightness(1.2); }
+  .pyramid-step:nth-child(1) { width: 30%; background: rgba(251,146,60,0.15); border: 1px solid rgba(251,146,60,0.3); color: var(--level4); }
+  .pyramid-step:nth-child(2) { width: 50%; background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.3); color: var(--level3); }
+  .pyramid-step:nth-child(3) { width: 70%; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); color: var(--level2); }
+  .pyramid-step:nth-child(4) { width: 90%; background: rgba(78,240,192,0.12); border: 1px solid rgba(78,240,192,0.3); color: var(--level1); }
+
+  .pyramid-step .p-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    opacity: 0.6;
+  }
+
+  .pyramid-axis {
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ══════════════ EXPLORATORIO ══════════════ */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 640px) { .exp-grid { grid-template-columns: 1fr; } }
+
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    animation: fadeUp 0.4s ease both;
+  }
+  .exp-card:nth-child(1) { animation-delay: 0.05s; }
+  .exp-card:nth-child(2) { animation-delay: 0.10s; }
+  .exp-card:nth-child(3) { animation-delay: 0.15s; }
+  .exp-card:nth-child(4) { animation-delay: 0.20s; }
+
+  .exp-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .exp-icon { font-size: 16px; }
+
+  .exp-card p, .exp-card li {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.7;
+  }
+  .exp-card ul { padding-left: 16px; }
+  .exp-card li { margin-bottom: 4px; }
+
+  .vs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .vs-table th {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 4px;
+    text-align: left;
+  }
+  .vs-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    color: #9ca3af;
+    vertical-align: top;
+  }
+  .vs-table td:first-child { color: var(--text); font-weight: 500; }
+
+  .scenario-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.7;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .scenario-card:hover { border-color: var(--accent1); }
+  .scenario-card .sc-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .scenario-card .sc-answer {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    color: var(--accent1);
+    font-size: 12px;
+  }
+  .scenario-card.revealed .sc-answer { display: block; }
+  .scenario-card .sc-hint {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ══════════════ QUIZ ══════════════ */
+  #quiz-panel { padding-bottom: 64px; }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+
+  .quiz-progress {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .quiz-progress span { color: var(--accent1); font-weight: 600; }
+
+  .progress-bar {
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent1), var(--accent4));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .q-num {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .options { display: grid; gap: 10px; }
+
+  .option-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.5;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent1);
+    background: rgba(78,240,192,0.05);
+  }
+  .option-btn .opt-key {
+    width: 22px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 1px;
+  }
+  .option-btn.correct { border-color: var(--accent1); background: rgba(78,240,192,0.08); }
+  .option-btn.correct .opt-key { background: var(--accent1); color: #0b0e14; }
+  .option-btn.wrong { border-color: var(--accent2); background: rgba(255,107,107,0.08); }
+  .option-btn.wrong .opt-key { background: var(--accent2); color: #fff; }
+  .option-btn:disabled { cursor: default; opacity: 0.85; }
+
+  .explanation {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(78,240,192,0.05);
+    border: 1px solid rgba(78,240,192,0.15);
+    border-radius: 4px;
+    font-size: 12px;
+    color: #9ca3af;
+    line-height: 1.7;
+  }
+  .explanation.show { display: block; animation: fadeUp 0.3s ease; }
+  .explanation strong { color: var(--accent1); }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent1); color: #0b0e14; font-weight: 600; }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .btn-ghost:hover { border-color: var(--accent1); color: var(--accent1); }
+  .btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+  /* RESULTS */
+  .results-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 48px 32px;
+    text-align: center;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .score-ring .track { fill: none; stroke: var(--border); stroke-width: 8; }
+  .score-ring .fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+  .score-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent1);
+  }
+  .score-denom { font-size: 11px; color: var(--muted); }
+
+  .results-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .results-msg { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  @media (max-width: 480px) { .results-grid { grid-template-columns: 1fr; } }
+
+  .stat-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+  }
+  .stat-box .s-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .stat-box .s-lab { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .stat-box:nth-child(1) .s-val { color: var(--accent1); }
+  .stat-box:nth-child(2) .s-val { color: var(--accent2); }
+  .stat-box:nth-child(3) .s-val { color: var(--accent3); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+    padding: 24px 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">ISTQB · Foundation Level</div>
+    <h1>Niveles de<br><span>Prueba de Software</span></h1>
+    <p class="hero-sub">Clasificación según el grado de integración del sistema bajo prueba</p>
+
+    <div class="criterion-box">
+      <div class="label">🔎 Criterio de Clasificación</div>
+      <p>Los niveles de prueba se definen según <strong>el grado de integración del software bajo evaluación</strong>: qué tan grande es la porción del sistema que se está probando, desde la unidad mínima de código hasta el sistema completo visto desde el negocio.</p>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('niveles', this)">Niveles Clásicos</button>
+    <button class="tab-btn" onclick="switchTab('piramide', this)">Pirámide</button>
+    <button class="tab-btn" onclick="switchTab('exploratorio', this)">Exploratorio</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">Quiz</button>
+  </div>
+
+  <!-- ── TAB 1: NIVELES ── -->
+  <div id="niveles" class="tab-panel active">
+    <div class="section-title">// 04 niveles clásicos</div>
+
+    <div class="levels-grid">
+
+      <!-- NIVEL 1 -->
+      <div class="level-card" data-num="1">
+        <div class="level-header">
+          <div class="level-num">N-01</div>
+          <div>
+            <div class="level-title">Pruebas Unitarias
+              <span class="level-alt">Component Testing · ISTQB</span>
+            </div>
+          </div>
+        </div>
+        <div class="level-body">
+          <div>
+            <div class="level-section">
+              <label>Objeto de prueba</label>
+              <div class="tag-list">
+                <span class="tag">Función</span>
+                <span class="tag">Clase</span>
+                <span class="tag">Método</span>
+                <span class="tag">Módulo</span>
+              </div>
+            </div>
+            <div class="level-section" style="margin-top:14px">
+              <label>Ejecutado por</label>
+              <div class="tag-list"><span class="tag">Desarrollador</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="level-section">
+              <label>Objetivo principal</label>
+              <p class="level-desc">Validar la <strong style="color:var(--level1)">lógica interna</strong> de cada unidad de forma aislada, usando stubs/mocks para dependencias externas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 2 -->
+      <div class="level-card" data-num="2">
+        <div class="level-header">
+          <div class="level-num">N-02</div>
+          <div>
+            <div class="level-title">Pruebas de Integración
+              <span class="level-alt">Component Integration + System Integration</span>
+            </div>
+          </div>
+        </div>
+        <div class="level-body">
+          <div>
+            <div class="level-section">
+              <label>Subniveles ISTQB</label>
+              <div class="tag-list">
+                <span class="tag">Component Integration</span>
+                <span class="tag">System Integration</span>
+              </div>
+            </div>
+            <div class="level-section" style="margin-top:14px">
+              <label>Ejecutado por</label>
+              <div class="tag-list"><span class="tag">Dev / QA</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="level-section">
+              <label>Objetivo principal</label>
+              <p class="level-desc">Verificar la <strong style="color:var(--level2)">interacción entre componentes</strong> e interfaces. Detecta errores de comunicación, contratos de API y dependencias.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 3 -->
+      <div class="level-card" data-num="3">
+        <div class="level-header">
+          <div class="level-num">N-03</div>
+          <div>
+            <div class="level-title">Pruebas de Sistema
+              <span class="level-alt">System Testing</span>
+            </div>
+          </div>
+        </div>
+        <div class="level-body">
+          <div>
+            <div class="level-section">
+              <label>Entorno</label>
+              <div class="tag-list">
+                <span class="tag">Similar al real</span>
+                <span class="tag">Staging</span>
+              </div>
+            </div>
+            <div class="level-section" style="margin-top:14px">
+              <label>Tipos de prueba</label>
+              <div class="tag-list">
+                <span class="tag">Funcional</span>
+                <span class="tag">No funcional</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="level-section">
+              <label>Objetivo principal</label>
+              <p class="level-desc">Validar el <strong style="color:var(--level3)">sistema completo</strong> frente a requisitos funcionales y no funcionales: rendimiento, seguridad, usabilidad.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NIVEL 4 -->
+      <div class="level-card" data-num="4">
+        <div class="level-header">
+          <div class="level-num">N-04</div>
+          <div>
+            <div class="level-title">Pruebas de Aceptación
+              <span class="level-alt">Acceptance Testing · UAT / OAT</span>
+            </div>
+          </div>
+        </div>
+        <div class="level-body">
+          <div>
+            <div class="level-section">
+              <label>Subtipos ISTQB</label>
+              <div class="tag-list">
+                <span class="tag">UAT</span>
+                <span class="tag">OAT</span>
+                <span class="tag">Contractual</span>
+                <span class="tag">Regulatoria</span>
+                <span class="tag">Alpha/Beta</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="level-section">
+              <label>Objetivo principal</label>
+              <p class="level-desc">Verificar que el sistema <strong style="color:var(--level4)">satisface necesidades del negocio</strong> y decide si se aprueba para producción. Lo realiza el usuario o cliente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /levels-grid -->
+
+    <div class="istqb-note">
+      <strong>⚠️ Precisión ISTQB</strong> — El nivel de Integración se subdivide en
+      <strong>Component Integration Testing</strong> (entre módulos del mismo sistema) y
+      <strong>System Integration Testing</strong> (con sistemas externos / APIs de terceros).
+      El nivel de Aceptación incluye además de UAT los subtipos: OAT (operacional),
+      contractual, regulatoria y Alpha/Beta testing. ISTQB también prefiere el término
+      <strong>"Component Testing"</strong> sobre "Unit Testing", aunque ambos son aceptados.
+    </div>
+
+  </div>
+
+  <!-- ── TAB 2: PIRÁMIDE ── -->
+  <div id="piramide" class="tab-panel">
+    <div class="section-title">// pirámide de niveles</div>
+
+    <p style="font-size:13px; color:var(--muted); margin-bottom:32px; line-height:1.7;">
+      La pirámide muestra la relación entre el nivel de abstracción, el coste de detección de defectos
+      y el grado de integración. Los niveles inferiores son más baratos, más rápidos y más granulares.
+    </p>
+
+    <div class="pyramid-wrap">
+      <div class="pyramid-step">
+        <span class="p-num">04</span>
+        <span>Aceptación · Negocio</span>
+      </div>
+      <div class="pyramid-step">
+        <span class="p-num">03</span>
+        <span>Sistema · Requisitos</span>
+      </div>
+      <div class="pyramid-step">
+        <span class="p-num">02</span>
+        <span>Integración · Interfaces</span>
+      </div>
+      <div class="pyramid-step">
+        <span class="p-num">01</span>
+        <span>Unitaria · Lógica</span>
+      </div>
+      <div class="pyramid-axis">
+        <span>↑ Mayor integración</span>
+        <span>Mayor coste defecto ↑</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+      <div class="exp-card">
+        <h3><span class="exp-icon">📐</span> Test Basis por nivel</h3>
+        <table class="vs-table">
+          <tr><th>Nivel</th><th>Base de prueba</th></tr>
+          <tr><td>Unitaria</td><td>Código fuente, diseño técnico</td></tr>
+          <tr><td>Integración</td><td>Diseño arquitectónico, APIs</td></tr>
+          <tr><td>Sistema</td><td>Casos de uso, requisitos</td></tr>
+          <tr><td>Aceptación</td><td>Reglas de negocio, contratos</td></tr>
+        </table>
+      </div>
+      <div class="exp-card">
+        <h3><span class="exp-icon">🐛</span> Defectos típicos</h3>
+        <table class="vs-table">
+          <tr><th>Nivel</th><th>Defecto frecuente</th></tr>
+          <tr><td>Unitaria</td><td>Lógica incorrecta, bordes</td></tr>
+          <tr><td>Integración</td><td>Contratos rotos, timeouts</td></tr>
+          <tr><td>Sistema</td><td>Flujos E2E, rendimiento</td></tr>
+          <tr><td>Aceptación</td><td>No cumple necesidad real</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB 3: EXPLORATORIO ── -->
+  <div id="exploratorio" class="tab-panel">
+    <div class="section-title">// sección exploratoria</div>
+
+    <div class="exp-grid">
+      <div class="exp-card">
+        <h3><span class="exp-icon">🔄</span> ¿Los niveles son secuenciales?</h3>
+        <p>No necesariamente. En metodologías ágiles los niveles coexisten dentro del mismo sprint. El modelo en V los propone en secuencia; en CI/CD suelen ejecutarse en paralelo automatizados.</p>
+      </div>
+      <div class="exp-card">
+        <h3><span class="exp-icon">🏗️</span> ¿Puede saltarse un nivel?</h3>
+        <p>Técnicamente sí, pero con riesgos: omitir unitarias eleva el coste de localizar defectos. Omitir aceptación puede implicar que el software no resuelve el problema real del negocio.</p>
+      </div>
+      <div class="exp-card">
+        <h3><span class="exp-icon">⚙️</span> Herramientas por nivel</h3>
+        <ul>
+          <li><strong style="color:var(--level1)">Unitaria:</strong> JUnit, pytest, Jest</li>
+          <li><strong style="color:var(--level2)">Integración:</strong> Postman, WireMock</li>
+          <li><strong style="color:var(--level3)">Sistema:</strong> Selenium, Cypress, JMeter</li>
+          <li><strong style="color:var(--level4)">Aceptación:</strong> Cucumber, FitNesse</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <h3><span class="exp-icon">💡</span> Regla del 10x</h3>
+        <p>Cada nivel que sube multiplica aprox. x10 el coste de corrección. Un bug en unitarias cuesta 1; en producción puede costar 100. Por eso ISTQB enfatiza el "shift left testing".</p>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:8px;">// escenarios prácticos — ¿qué nivel aplica?</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Haz clic para revelar la respuesta.</p>
+
+    <div class="scenario-card" onclick="this.classList.toggle('revealed')">
+      <div class="sc-hint">click</div>
+      <div class="sc-label">Escenario A</div>
+      Un desarrollador escribe una función <code>calcularDescuento(precio, pct)</code> y quiere asegurarse de que retorna valores correctos para bordes como 0% y 100%.
+      <div class="sc-answer">✅ <strong>Prueba Unitaria</strong> — unidad mínima aislada con casos de borde.</div>
+    </div>
+
+    <div class="scenario-card" onclick="this.classList.toggle('revealed')">
+      <div class="sc-hint">click</div>
+      <div class="sc-label">Escenario B</div>
+      Se verifica que el módulo de pagos llama correctamente a la API del banco externo y maneja los códigos de respuesta 200, 402 y 500.
+      <div class="sc-answer">✅ <strong>Integración de Sistemas</strong> — interacción con sistema externo (System Integration Testing).</div>
+    </div>
+
+    <div class="scenario-card" onclick="this.classList.toggle('revealed')">
+      <div class="sc-hint">click</div>
+      <div class="sc-label">Escenario C</div>
+      En un entorno de staging se ejecuta el flujo completo de compra y se mide el tiempo de respuesta bajo 500 usuarios concurrentes.
+      <div class="sc-answer">✅ <strong>Prueba de Sistema</strong> — sistema completo, req. no funcional (rendimiento).</div>
+    </div>
+
+    <div class="scenario-card" onclick="this.classList.toggle('revealed')">
+      <div class="sc-hint">click</div>
+      <div class="sc-label">Escenario D</div>
+      El equipo de operaciones valida que el sistema puede ser instalado, configurado y arrancado correctamente en producción antes del go-live.
+      <div class="sc-answer">✅ <strong>OAT (Operational Acceptance Testing)</strong> — subtipo de Aceptación centrado en aspectos operacionales.</div>
+    </div>
+
+  </div>
+
+  <!-- ── TAB 4: QUIZ ── -->
+  <div id="quiz" class="tab-panel" id="quiz-panel">
+    <div class="section-title">// quiz de evaluación</div>
+
+    <div id="quiz-area"></div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer container">ISTQB Foundation Level · Niveles de Prueba de Software</div>
+
+<script>
+// ── Tab switch ──
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'quiz' && !quizStarted) initQuiz();
+}
+
+// ── Quiz data ──
+const questions = [
+  {
+    q: "Según ISTQB, ¿qué criterio principal se usa para clasificar los niveles de prueba?",
+    opts: [
+      "El tipo de herramienta utilizada",
+      "El grado de integración del software bajo prueba",
+      "El lenguaje de programación del sistema",
+      "La metodología de desarrollo del equipo"
+    ],
+    correct: 1,
+    exp: "<strong>El grado de integración</strong> es el criterio definitorio. Determina qué porción del sistema se evalúa: desde la unidad mínima hasta el sistema completo."
+  },
+  {
+    q: "¿Cuál es el término que ISTQB prefiere oficialmente en lugar de 'Prueba Unitaria'?",
+    opts: [
+      "Prueba de Módulo",
+      "Prueba de Componente (Component Testing)",
+      "Prueba de Caja Blanca",
+      "Prueba de Regresión"
+    ],
+    correct: 1,
+    exp: "ISTQB usa <strong>Component Testing</strong> como término oficial, aunque acepta Unit Testing. Un componente es la unidad mínima de software que puede ser probada de forma independiente."
+  },
+  {
+    q: "El nivel de Integración en ISTQB se subdivide en dos subniveles. ¿Cuáles son?",
+    opts: [
+      "Alpha Testing y Beta Testing",
+      "Caja Blanca y Caja Negra",
+      "Component Integration Testing y System Integration Testing",
+      "UAT y OAT"
+    ],
+    correct: 2,
+    exp: "<strong>Component Integration Testing</strong> verifica la interacción entre componentes del mismo sistema; <strong>System Integration Testing</strong> verifica la interacción con sistemas externos como APIs de terceros."
+  },
+  {
+    q: "¿Qué subtipo de Prueba de Aceptación verifica que el sistema puede ser instalado, desplegado y operado por el equipo de TI?",
+    opts: [
+      "UAT (User Acceptance Testing)",
+      "Alpha Testing",
+      "OAT (Operational Acceptance Testing)",
+      "Contractual Testing"
+    ],
+    correct: 2,
+    exp: "<strong>OAT</strong> se enfoca en aspectos operacionales: backup/restore, instalación, mantenimiento y rendimiento en producción. La realiza el equipo de operaciones o administradores de sistema."
+  },
+  {
+    q: "En el contexto de 'Shift Left Testing', ¿qué implica ese concepto respecto a los niveles?",
+    opts: [
+      "Mover todas las pruebas al entorno de producción",
+      "Realizar pruebas lo más temprano posible en el ciclo de vida",
+      "Eliminar las pruebas de aceptación",
+      "Ejecutar primero las pruebas de sistema"
+    ],
+    correct: 1,
+    exp: "<strong>Shift Left</strong> significa desplazar las pruebas hacia fases tempranas del desarrollo. Cuanto antes se detecta un defecto, menor es el coste de corrección (regla del 10x)."
+  },
+  {
+    q: "¿En qué nivel de prueba se validan requisitos NO funcionales como rendimiento y seguridad?",
+    opts: [
+      "Pruebas Unitarias",
+      "Pruebas de Integración de Componentes",
+      "Pruebas de Sistema",
+      "Pruebas de Aceptación UAT"
+    ],
+    correct: 2,
+    exp: "<strong>Pruebas de Sistema</strong> cubren tanto requisitos funcionales como no funcionales. Es el nivel donde se ejecutan pruebas de carga, estrés, seguridad y usabilidad sobre el sistema completo."
+  },
+  {
+    q: "¿Quién ejecuta típicamente las Pruebas de Aceptación según ISTQB?",
+    opts: [
+      "El equipo de desarrolladores",
+      "Los testers del equipo QA",
+      "El usuario final, cliente o representante del negocio",
+      "El arquitecto de software"
+    ],
+    correct: 2,
+    exp: "Las pruebas de aceptación las realizan <strong>usuarios, clientes o representantes del negocio</strong>. Su objetivo es confirmar que el sistema resuelve la necesidad real y está listo para producción."
+  },
+  {
+    q: "¿Cuál de los siguientes NO es un subtipo de Prueba de Aceptación según ISTQB?",
+    opts: [
+      "Alpha/Beta Testing",
+      "Operational Acceptance Testing (OAT)",
+      "Prueba de Integración de Componentes",
+      "Regulatory Acceptance Testing"
+    ],
+    correct: 2,
+    exp: "<strong>Component Integration Testing</strong> pertenece al nivel de Integración, no al de Aceptación. Los subtipos de Aceptación son: UAT, OAT, Contractual, Regulatoria y Alpha/Beta."
+  }
+];
+
+let current = 0, score = 0, answered = false, quizStarted = false;
+
+function initQuiz() {
+  quizStarted = true;
+  current = 0; score = 0; answered = false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const area = document.getElementById('quiz-area');
+  if (current >= questions.length) { renderResults(); return; }
+
+  const q = questions[current];
+  const pct = ((current) / questions.length * 100).toFixed(0);
+  const keys = ['A','B','C','D'];
+
+  area.innerHTML = `
+    <div class="quiz-header">
+      <div class="quiz-progress">Pregunta <span>${current+1}</span> de ${questions.length}</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="question-card">
+      <div class="q-num">// pregunta ${String(current+1).padStart(2,'0')}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,i) => `
+          <button class="option-btn" onclick="selectAnswer(${i})" id="opt-${i}">
+            <span class="opt-key">${keys[i]}</span>
+            <span>${o}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="explanation" id="explanation">${q.exp}</div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>
+        ${current+1 < questions.length ? 'Siguiente →' : 'Ver resultados'}
+      </button>
+    </div>
+  `;
+  answered = false;
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[i].classList.add(i === q.correct ? 'correct' : 'wrong');
+  if (i !== q.correct) btns[q.correct].classList.add('correct');
+  if (i === q.correct) score++;
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('next-btn').disabled = false;
+}
+
+function nextQuestion() {
+  current++;
+  renderQuestion();
+}
+
+function renderResults() {
+  const area = document.getElementById('quiz-area');
+  const pct = Math.round(score / questions.length * 100);
+  const circumference = 2 * Math.PI * 52;
+  const offset = circumference - (pct / 100 * circumference);
+
+  let msg = pct >= 87 ? '🏆 Excelente dominio del contenido ISTQB'
+           : pct >= 62 ? '👍 Buen nivel, repasa los conceptos marcados'
+           : '📚 Recomendamos repasar los niveles y subtipos';
+
+  const stroke = pct >= 87 ? 'var(--accent1)' : pct >= 62 ? 'var(--accent3)' : 'var(--accent2)';
+  const wrong = questions.length - score;
+
+  area.innerHTML = `
+    <div class="results-card">
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120">
+          <circle class="track" cx="60" cy="60" r="52"/>
+          <circle class="fill" cx="60" cy="60" r="52"
+            stroke="${stroke}"
+            stroke-dasharray="${circumference}"
+            stroke-dashoffset="${circumference}"
+            id="ring-fill"/>
+        </svg>
+        <div class="score-label">
+          <span class="score-num">${score}</span>
+          <span class="score-denom">/ ${questions.length}</span>
+        </div>
+      </div>
+      <div class="results-title">${pct}% de aciertos</div>
+      <div class="results-msg">${msg}</div>
+      <div class="results-grid">
+        <div class="stat-box"><div class="s-val">${score}</div><div class="s-lab">Correctas</div></div>
+        <div class="stat-box"><div class="s-val">${wrong}</div><div class="s-lab">Incorrectas</div></div>
+        <div class="stat-box"><div class="s-val">${pct}%</div><div class="s-lab">Precisión</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="initQuiz()">Reintentar quiz</button>
+    </div>
+  `;
+
+  setTimeout(() => {
+    const ring = document.getElementById('ring-fill');
+    if (ring) ring.style.strokeDashoffset = offset;
+  }, 100);
+}
+</script>
+</body>
+</html>
